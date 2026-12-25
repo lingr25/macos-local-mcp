@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "macos-local-mcp"
+version = "0.1.0"
+description = "OAuth-protected macOS local MCP server (files, shell, background tasks, smart screenshot, AppleScript, and Chrome Playwright bridge) for Gemini App and remote MCP clients."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+keywords = ["mcp", "macos", "gemini", "oauth", "playwright", "applescript", "automation"]
+dependencies = [
+    "mcp>=1.20.0,<2",
+    "Pillow>=10.4.0,<13",
+    "pydantic>=2.6.0,<3",
+    "starlette>=0.37.0,<1",
+    "uvicorn>=0.30.0,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27.0,<1",
+    "pytest>=8.0.0,<10",
+    "pytest-asyncio>=0.24.0,<2",
+]
+
+[project.scripts]
+macos-local-mcp = "macos_local_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["macos_local_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

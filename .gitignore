@@ -1,0 +1,31 @@
+# 运行时密钥、OAuth 状态、浏览器缓存与本机 Tunnel 凭据（禁止提交）
+.env
+.env.*
+!.env.example
+.state/
+.playwright-mcp/
+cloudflared.yml
+!cloudflared.yml.example
+*.pem
+*.key
+*.crt
+cert.pem
+credentials*.json
+
+# 日志、PID 与编辑器配置
+*.log
+*.pid
+.vscode/
+.idea/
+*.swp
+
+# Python 虚拟环境、构建产物与 macOS 临时文件
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
